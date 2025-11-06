@@ -1,0 +1,12 @@
+name: Spark Auto System
+on:
+  schedule:
+    - cron: "*/30 * * * *" # her 30 dakikada çalışır
+  workflow_dispatch:
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Spark Trigger
+        run: |
+          curl -X POST "https://<CLOUD_RUN_URL>/score"
